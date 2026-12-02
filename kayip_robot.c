@@ -238,7 +238,7 @@ void eveDon(int x,int y,int yon){
          printf("F");
        }
      }else if(yon==kuzey){
-       for(int i=1;i<y;i++){
+       for(int i=0;i<y;i++){
          printf("F");
        }
        printf("L");
