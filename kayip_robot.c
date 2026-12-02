@@ -4,16 +4,16 @@ void menu();
 int x=0;
 int y=0;
 int donus=0;
-int yon=1;
+int yon=0;
 int engelMi(int x,int y);
 void haritaCiz(int x,int y,int yon);
 void eveDon(int x,int y,int yon);
 
 enum yonler{
-  dogu=1,
-  guney=2,
-  bati=3,
-  kuzey=4
+  dogu=0,
+  guney=1,
+  bati=2,
+  kuzey=3
 };
 
 int main()
@@ -73,16 +73,9 @@ int main()
             }
          }
         break;
-    case 'r': case 'R':
-        if(yon==4){
-            yon=1;
-        }else yon++;
-        break;
-    case 'l': case 'L':
-        if(yon==1){
-            yon=4;
-        }else yon--;
-        break;
+    case 'r': case 'R':yon=(yon+1)%4;break;
+    case 'l': case 'L': yon=(yon+3)%4;break;
+
     case '.':
         printf("konum=(%d,%d)",x,y);
         if(yon==dogu) printf(" yon=dogu\n");
@@ -108,21 +101,29 @@ void menu(){
   printf(".= komutlari bitir donus yolu iste\n");
 }
 int engelMi(int x,int y){
+    if(x<0 ||x>9|| y<0|| y>9) return 1;
   if(x==3){
     if(y==0 || y==1 ||y==2){
         return 1;
-    }else return 0;
+    }else {
+        return 0;
+    }
   }else if(y==5){
     if(x==6 || x==7 ||x==8){
         return 1;
-    }else return 0;
+    }else {
+        return 0;
+    }
   }else if(y==7){
     if(x==1 ||x==2){
         return 1;
-    }else return 0;
-  }else if(x==10 || y==10 || y==-1 || x==-1){
-    return 1;
-  }else return 0;
+    }else {
+        return 0;
+    }
+  }else {
+      return 0;
+  }
+
 }
 void haritaCiz(int x,int y,int yon){
   for(int i=0;i<10;i++){
@@ -134,24 +135,35 @@ void haritaCiz(int x,int y,int yon){
               printf("v");
             }else if(yon==bati){
               printf("<");
-            }else printf("^");
+            }else{
+                printf("^");
+            }
         }else if(j==3){
           if(i==0 || i==1 ||i==2){
            printf("#");
-         }else printf(".");
+         }else {
+             printf(".");
+         }
         }else if(i==5){
             if(j==6 || j==7 ||j==8){
                printf("#");
-           }else printf(".");
+           }else{
+                printf(".");
+           }
         }else if(i==7){
             if(j==1 ||j==2){
               printf("#");
-           }else printf(".");
-       }else printf(".");
+           }else {
+               printf(".");
+           }
+       }else{
+            printf(".");
+       }
     }printf("\n");
    }
 }
 void eveDon(int x,int y,int yon){
+    donus=0;
   if(x==0 && y==0){
     printf("zaten evdesin\n");
   }else if(x==0 && y!=0){
@@ -159,26 +171,22 @@ void eveDon(int x,int y,int yon){
         printf("L");
         donus++;
         for(int i=0;i<y;i++){
-           y--;
            printf("F");
         }
     }else if( yon==guney){
         printf("L L");
         donus+=2;
         for(int i=0;i<y;i++){
-           y--;
            printf("F");
         }
     }else if(yon==bati){
       printf("R");
       donus++;
       for(int i=0;i<y;i++){
-           y--;
            printf("F");
         }
     }else{
       for(int i=0;i<y;i++){
-           y--;
            printf("F");
         }
     }
@@ -187,26 +195,22 @@ void eveDon(int x,int y,int yon){
         printf("R R");
         donus+=2;
         for(int i=0;i<x;i++){
-            x--;
             printf("F");
         }
     }else if(yon==guney){
        printf("R");
        donus++;
        for(int i=0;i<x;i++){
-            x--;
             printf("F");
         }
     }else if(yon==kuzey){
       printf("L");
       donus++;
       for(int i=0;i<x;i++){
-            x--;
             printf("F");
         }
     }else{
       for(int i=0;i<x;i++){
-            x--;
             printf("F");
         }
     }
