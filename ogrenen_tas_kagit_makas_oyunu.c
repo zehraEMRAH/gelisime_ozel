@@ -24,7 +24,6 @@ int main()
    int sen=0;
    int ben=0;
    int berabere=0;
-   int bilgisayarinHamlesi;
    int onceki=3;
    int simdi=3;
    int z;
@@ -47,16 +46,16 @@ int main()
         continue;
     }
     simdi=hamle;
-    ogren(onceki,simdi);
     y=tahminEt(onceki);
     if(y==-1){
         y=rand()%3;
     }
-    z=sonuc(hamle,yener(tahminEt(onceki)));
+    z=sonuc(hamle,yener(y));
     if(z==0) berabere++;
     else if(z==1) ben++;
     else sen++;
-    printf("sen=%s ,ben=%s ->%s (tahmin=%s)\n",hamleYaz(hamle),hamleYaz(yener(tahminEt(onceki))),sonucYaz(sonuc(hamle,yener(tahminEt(onceki)))),tahminYaz(tahminEt(onceki)));
+    printf("sen=%s ,ben=%s ->%s (tahmin=%s)\n",hamleYaz(hamle),hamleYaz(yener(y)),sonucYaz(sonuc(hamle,yener(y))),tahminYaz(y));
+    ogren(onceki,simdi);
     onceki=simdi;
  }
  printf("Sen=%d  Ben=%d  Berabere=%d\n",sen,ben,berabere);
