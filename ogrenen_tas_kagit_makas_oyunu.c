@@ -54,7 +54,7 @@ int main()
     if(z==0) berabere++;
     else if(z==1) ben++;
     else sen++;
-    printf("sen=%s ,ben=%s ->%s (tahmin=%s)\n",hamleYaz(hamle),hamleYaz(yener(y)),sonucYaz(sonuc(hamle,yener(y))),tahminYaz(y));
+    printf("sen=%s ,ben=%s ->%s (tahmin=%s)\n",hamleYaz(hamle),hamleYaz(yener(y)),sonucYaz(sonuc(hamle,yener(y))),tahminYaz(tahminEt(onceki));
     ogren(onceki,simdi);
     onceki=simdi;
  }
